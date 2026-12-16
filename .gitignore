@@ -1,0 +1,33 @@
+# Faro for Linux -- files git leaves out.
+# Copyright (C) 2026 Gabriel Castiglia. Licensed under the GNU GPL, version 2 only.
+# SPDX-License-Identifier: GPL-2.0-only
+
+# --- Build output (make, make deb) ---
+build/
+out/
+*.o
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+
+# --- Office temporary files (tools/make_guide.py) ---
+.~lock.*#
+~$*.docx
+
+# --- Signing (never commit keys or secrets) ---
+*.pem
+*.key
+.env
+.env.*
+
+# --- Editors and OS ---
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# --- Logs / temp ---
+*.log
+*.tmp

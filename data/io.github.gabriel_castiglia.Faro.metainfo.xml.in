@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Faro: the AppStream data shown by software centres.
+     Copyright (C) 2026 Gabriel Castiglia. SPDX-License-Identifier: CC0-1.0 -->
+<component type="desktop-application">
+  <id>io.github.gabriel_castiglia.Faro</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-only</project_license>
+  <name>Faro</name>
+  <summary>How much of your Claude plan is left, on every computer you use</summary>
+  <summary xml:lang="es">Cuánto te queda de tu plan de Claude, en cada equipo que usas</summary>
+  <summary xml:lang="ja">使っているすべてのコンピューターで、Claude プランの残りを表示</summary>
+  <description>
+    <p>Faro is a small desktop widget that shows, for each of your computers, how much of the
+    Claude plan signed in there has been used: the 5-hour session, the week, and the weekly limit
+    of a model when the plan has one. It measures this computer directly and the others over SSH;
+    the sign-in token never leaves the computer it belongs to.</p>
+    <p xml:lang="es">Faro es un pequeño widget de escritorio que muestra, para cada uno de tus
+    equipos, cuánto se usó del plan de Claude con sesión iniciada allí: la sesión de 5 horas, la
+    semana y el límite semanal de un modelo cuando el plan lo tiene. Mide este equipo directamente
+    y los demás por SSH; el token de inicio de sesión nunca sale del equipo al que pertenece.</p>
+    <p xml:lang="ja">Faro は、各コンピューターでサインインしている Claude プランの使用量を表示する小さな
+    デスクトップウィジェットです。5 時間枠、週、そしてプランにある場合はモデルごとの週間上限を表示します。
+    このコンピューターは直接、ほかのコンピューターは SSH で測定し、サインイントークンが元のコンピューターの
+    外に出ることはありません。</p>
+    <p>Faro reads the usage through an endpoint that Anthropic does not document, and it is not
+    made or endorsed by Anthropic. English, Spanish and Japanese; eight colour themes.</p>
+    <p xml:lang="es">Faro lee el uso a través de un endpoint que Anthropic no documenta, y no está
+    hecho ni avalado por Anthropic. Inglés, español y japonés; ocho temas de color.</p>
+    <p xml:lang="ja">Faro は Anthropic が公開していないエンドポイントから使用量を読み取ります。Anthropic が
+    作成・承認したものではありません。英語・スペイン語・日本語、8 つのカラーテーマ。</p>
+  </description>
+  <launchable type="desktop-id">io.github.gabriel_castiglia.Faro.desktop</launchable>
+  <developer id="io.github.gabriel_castiglia">
+    <name>Gabriel Castiglia</name>
+  </developer>
+  <url type="homepage">https://github.com/Gabriel-Castiglia/faro-linux</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>The widget</caption>
+      <image>https://raw.githubusercontent.com/Gabriel-Castiglia/faro-linux/main/docs/images/widget_en.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="@VERSION@" date="@DATE@">
+      <description>
+        <p>Session pings count each 5-hour window from the minute it opens, measuring a Windows computer over SSH no longer waits for its input to end, and updates always offer the amd64 package.</p>
+        <p xml:lang="es">Los pings de sesión cuentan cada ventana de 5 horas desde el minuto en que se abre, medir un equipo Windows por SSH ya no espera a que termine su entrada y las actualizaciones ofrecen siempre el paquete amd64.</p>
+        <p xml:lang="ja">セッションの ping は 5 時間枠を開いた分から数えます。SSH での Windows コンピューターの測定は入力の終わりを待たなくなり、更新では常に amd64 版のパッケージを案内します。</p>
+      </description>
+    </release>
+    <release version="1.2.3" date="2026-12-16">
+      <description>
+        <p>The signature of an update now covers the program and its version as well as the package, so Faro installs only the very version it offered.</p>
+        <p xml:lang="es">La firma de una actualización ahora cubre el programa y su versión además del paquete, así que Faro instala solo la versión que ofreció.</p>
+        <p xml:lang="ja">更新の署名がパッケージに加えてプログラムとバージョンも対象になり、Faro は提示したバージョンだけをインストールします。</p>
+      </description>
+    </release>
+    <release version="1.2.2" date="2026-12-16">
+      <description>
+        <p>Fixes: the crontab is never changed when it cannot be read, an update installs exactly the package that was checked, session pings spend less, and clearer reasons when a measurement fails.</p>
+        <p xml:lang="es">Correcciones: el crontab no se cambia cuando no se puede leer, una actualización instala exactamente el paquete comprobado, los pings de sesión gastan menos y los motivos de una medición fallida son más claros.</p>
+        <p xml:lang="ja">修正：読み取れない crontab は変更しません。更新は確認済みのパッケージだけをインストールします。セッションの ping の消費が減り、測定に失敗した理由がわかりやすくなりました。</p>
+      </description>
+    </release>
+    <release version="1.2.1" date="2026-12-14">
+      <description>
+        <p>Two High contrast themes, black and white.</p>
+        <p xml:lang="es">Dos temas de alto contraste, negro y blanco.</p>
+        <p xml:lang="ja">ハイコントラストのテーマを 2 つ（黒と白）追加しました。</p>
+      </description>
+    </release>
+    <release version="1.2.0" date="2026-12-14">
+      <description>
+        <p>Session pings, which open the 5-hour windows at the times you choose, with their badge on the widget; windows that can be resized.</p>
+        <p xml:lang="es">Pings de sesión, que abren las ventanas de 5 horas a las horas que elijas, con su indicador en el widget; ventanas que cambian de tamaño.</p>
+        <p xml:lang="ja">5 時間枠を決めた時刻に始めるセッションの ping と、ウィジェットでのその表示。大きさを変えられるウィンドウ。</p>
+      </description>
+    </release>
+    <release version="1.1.1" date="2026-12-14">
+      <description>
+        <p>The background's opacity, two Retro themes and six colour sets.</p>
+        <p xml:lang="es">La opacidad del fondo, dos temas Retro y seis juegos de colores.</p>
+        <p xml:lang="ja">背景の不透明度、2 つのレトロテーマ、6 つの配色。</p>
+      </description>
+    </release>
+    <release version="1.1.0" date="2026-12-14">
+      <description>
+        <p>The size of the widget on each screen.</p>
+        <p xml:lang="es">El tamaño del widget en cada pantalla.</p>
+        <p xml:lang="ja">画面ごとのウィジェットの大きさ。</p>
+      </description>
+    </release>
+    <release version="1.0.0" date="2026-12-14">
+      <description>
+        <p>First release.</p>
+        <p xml:lang="es">Primera versión.</p>
+        <p xml:lang="ja">最初のリリース。</p>
+      </description>
+    </release>
+  </releases>
+</component>
