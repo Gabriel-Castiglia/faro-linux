@@ -1,0 +1,20 @@
+# Faro -- the entry of the applications menu.
+# Copyright (C) 2026 Gabriel Castiglia. Licensed under the GNU GPL, version 2 only.
+# SPDX-License-Identifier: GPL-2.0-only
+[Desktop Entry]
+Type=Application
+Name=Faro
+GenericName=Claude usage
+GenericName[es]=Uso de Claude
+GenericName[ja]=Claude 使用量
+Comment=How much of your Claude plan is left, on every computer you use
+Comment[es]=Cuánto te queda de tu plan de Claude, en cada equipo que usas
+Comment[ja]=使っているすべてのコンピューターで、Claude プランの残りを表示
+Exec=faro
+Icon=io.github.gabriel_castiglia.Faro
+Terminal=false
+Categories=Utility;GTK;
+Keywords=claude;usage;limit;widget;monitor;
+Keywords[es]=claude;uso;límite;widget;monitor;
+Keywords[ja]=claude;使用量;上限;ウィジェット;モニター;
+StartupNotify=false

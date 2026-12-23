@@ -1,0 +1,84 @@
+.\" Faro manual page.
+.\" Copyright (C) 2026 Gabriel Castiglia. Licensed under the GNU GPL, version 2 only.
+.\" SPDX-License-Identifier: GPL-2.0-only
+.\" The options are the same as in "faro --help" (src/faro.c).
+.TH FARO 1 "@DATE@" "Faro @VERSION@" "User Commands"
+.SH NAME
+faro \- how much of your Claude plan is left, on every computer you use
+.SH SYNOPSIS
+.B faro
+[\fB\-\-lang\fR=\fILANG\fR] [\fB\-\-theme\fR=\fITHEME\fR] [\fB\-\-opacity\fR=\fIPERCENT\fR] [\fB\-\-colours\fR=\fIN\fR] [\fB\-\-settings\fR] [\fB\-\-demo\fR]
+.br
+.B faro \-\-ping
+.br
+.B faro \-\-picture\fR=\fIFILE.png\fR [\fB\-\-lang\fR=\fILANG\fR] [\fB\-\-theme\fR=\fITHEME\fR]
+.br
+.B faro \-\-selftest\fR | \fB\-\-version\fR | \fB\-h\fR | \fB\-\-help
+.SH DESCRIPTION
+Faro is a small widget on the desktop that shows, for each computer in its list, how much of
+the Claude plan signed in there has been used: the 5-hour session, the week, and the weekly
+limit of a model when the plan has one. It measures this computer directly and other computers
+over SSH, every few minutes. A right click on the widget opens its menu; its header has
+Measure now, Settings, Minimize and Close.
+.PP
+Faro reads the usage through an endpoint that Anthropic does not document, which may change
+without notice. Faro is not made or endorsed by Anthropic.
+.SH OPTIONS
+.TP
+.BR \-\-lang = \fILANG
+The language of the interface, kept for next time: en, ja or es. When Faro is already running, it
+takes this option and the next three at once.
+.TP
+.BR \-\-theme = \fITHEME
+The colours of the widget, kept for next time: night, ocean, paper, sand, retro-dark, retro-light, contrast-black or contrast-white.
+.TP
+.BR \-\-opacity = \fIPERCENT
+The background's opacity, kept for next time: 20 to 100 (solid), or 0 for the theme's own.
+.TP
+.BR \-\-colours = \fIN
+The colours of low, middle and high use, kept for next time: 1 to 6, in the order of the settings, or 0 for the theme's own.
+.TP
+.B \-\-settings
+Open the settings window as Faro starts. When Faro is already running, starting it again only
+brings its widget to the front.
+.TP
+.B \-\-demo
+Show three invented computers with invented numbers, beside a Faro that may already be running;
+nothing is measured or saved.
+.TP
+.BR \-\-picture = \fIFILE.png
+Draw the widget with the invented computers of
+.B \-\-demo
+into a picture, at twice the size, and exit.
+.TP
+.B \-\-ping
+Measure this computer and, when no 5-hour window of the plan is open, send the session ping
+(one word to Claude, with its smallest model, without the user's settings or hooks and without
+keeping a session); the result goes to
+.IR ~/.config/faro/pings.log .
+The crontab block that Settings \(-> Session pings writes runs it.
+.TP
+.B \-\-selftest
+Check without a window the reading of the probes' answers, times, plan names, ssh names,
+versions and signatures, and print the result.
+.TP
+.B \-\-version
+Print the version.
+.TP
+.BR \-h ", " \-\-help
+Print the options.
+.SH FILES
+.TP
+.I ~/.config/faro/faro.ini
+The settings and the list of computers.
+.TP
+.I ~/.config/autostart/faro.desktop
+Present while Faro starts with the session.
+.SH EXIT STATUS
+0 when all is well; 2 for an unknown option; with
+.BR \-\-selftest ,
+the number of failed checks.
+.SH SEE ALSO
+.BR ssh (1)
+.PP
+https://github.com/Gabriel-Castiglia/faro-linux
