@@ -1,0 +1,10 @@
+# Faro -- line endings: every text file LF, as tools/audit_sources.py checks.
+# Copyright (C) 2026 Gabriel Castiglia. Licensed under the GNU GPL, version 2 only.
+# SPDX-License-Identifier: GPL-2.0-only
+* text=auto eol=lf
+
+*.png binary
+*.ico binary
+*.bmp binary
+*.docx binary
+*.pdf binary
